@@ -3,7 +3,7 @@ import { prisma } from '@/lib/prisma';
 
 export async function GET(request, { params }) {
     try {
-        const { id } = params;
+        const { id } = await params;
 
         const campaign = await prisma.campaign.findUnique({
             where: { id: id },
@@ -15,8 +15,7 @@ export async function GET(request, { params }) {
                         name: true,
                         status: true,
                         error: true,
-                        opened: true,
-                        clicked: true,
+                        openedAt: true,
                         unsubscribed: true,
                     }
                 }
@@ -28,6 +27,28 @@ export async function GET(request, { params }) {
         }
 
         return NextResponse.json({ success: true, campaign });
+    } catch (error) {
+        return NextResponse.json({ success: false, error: error.message }, { status: 500 });
+    }
+}
+
+export async function DELETE(request, { params }) {
+    try {
+        const { id } = await params;
+        
+        await prisma.interaction.deleteMany({
+            where: { recipient: { campaignId: id } }
+        });
+
+        await prisma.recipient.deleteMany({
+            where: { campaignId: id }
+        });
+
+        await prisma.campaign.delete({
+            where: { id }
+        });
+
+        return NextResponse.json({ success: true });
     } catch (error) {
         return NextResponse.json({ success: false, error: error.message }, { status: 500 });
     }
