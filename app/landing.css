@@ -210,15 +210,6 @@
     z-index: 10;
   }
   
-  .float-element {
-    /* Animation removed per user request */
-  }
-  
-  .float-icon {
-    display: inline-block;
-    /* Animation removed per user request */
-  }
-  
   .hero-dashboard-mockup {
     width: 100%;
     max-width: 650px;
