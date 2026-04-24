@@ -1,0 +1,47 @@
+generator client {
+  provider        = "prisma-client-js"
+  previewFeatures = ["driverAdapters"]
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model Campaign {
+  id        String   @id @default(cuid())
+  name      String
+  subject   String
+  template  String
+  createdAt DateTime @default(now())
+  status    String   @default("DRAFT") // DRAFT, SENDING, COMPLETED
+  recipients Recipient[]
+}
+
+model Recipient {
+  id           String   @id @default(cuid())
+  email        String
+  name         String?
+  status       String   @default("PENDING") // PENDING, SENT, FAILED
+  error        String?
+  openedAt     DateTime?
+  unsubscribed Boolean  @default(false)
+  campaignId   String
+  campaign     Campaign @relation(fields: [campaignId], references: [id])
+  interactions Interaction[]
+}
+
+model SuppressionList {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  reason    String   @default("UNSUBSCRIBED")
+  createdAt DateTime @default(now())
+}
+
+model Interaction {
+  id          String   @id @default(cuid())
+  type        String   // OPEN, CLICK
+  url         String?  // Only for CLICK
+  timestamp   DateTime @default(now())
+  recipientId String
+  recipient   Recipient @relation(fields: [recipientId], references: [id])
+}
