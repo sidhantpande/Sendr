@@ -1,6 +1,6 @@
-# Sendr — Communications Platform
+# AtfroPigeon by Atfro — Communications Platform
 
-Sendr is an enterprise-grade, high-volume email distribution and analytics platform built for the Atfro ecosystem. It is designed to deploy professional communication campaigns via secure SMTP infrastructure, providing full control, zero latency, and granular tracking.
+AtfroPigeon is an enterprise-grade, high-volume email distribution and analytics platform built for the Atfro ecosystem. It is designed to deploy professional communication campaigns via secure SMTP infrastructure, providing full control, zero latency, and granular tracking.
 
 ## Features
 
