@@ -21,6 +21,7 @@ model Recipient {
   id           String   @id @default(cuid())
   email        String
   name         String?
+  metadata     String?  // Stores JSON string of all CSV columns
   status       String   @default("PENDING") // PENDING, SENT, FAILED
   error        String?
   openedAt     DateTime?
