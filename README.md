@@ -1,51 +1,60 @@
-# Atfro Bulk Email Sender
+# Sendr 🚀
 
-A robust Node.js application for sending personalized bulk emails using Gmail SMTP and Nodemailer.
+Sendr is a premium, high-performance bulk email platform built with **Next.js**. It allows you to send personalized emails using Gmail's SMTP without relying on expensive third-party services like SendGrid or Mailgun.
 
-## Features
-- **CSV Handling**: Automatically parses contacts from `data/contacts.csv`.
-- **Personalization**: Dynamic placeholder injection (e.g., `{{name}}`).
-- **Rate Limiting**: Configurable random delay between emails to prevent SMTP blocking.
-- **Logging**: Detailed success/failure logs stored in `logs/logs.txt`.
-- **Responsive HTML**: Clean, table-based email template provided.
+![Sendr Dashboard](https://raw.githubusercontent.com/sidhantpande/Sendr/main/public/screenshot.png) *(Placeholder for screenshot)*
 
-## Prerequisites
-- Node.js (v14+)
+## ✨ Features
+
+- **High-Fidelity UI**: Premium dark mode with glassmorphic aesthetics.
+- **Real-Time Monitoring**: Streamed progress updates and logs via NDJSON.
+- **Smart Personalization**: Inject dynamic fields like `{{name}}` from your CSV directly into HTML templates.
+- **Safety First**: Random jitter delays (2-5s) to stay within SMTP safety limits and prevent spam flags.
+- **Zero Dependencies**: Uses your standard Gmail account with App Passwords.
+
+## 🛠️ Tech Stack
+
+- **Framework**: Next.js (App Router)
+- **Styling**: Vanilla CSS (Premium Design System)
+- **Logic**: Node.js, Nodemailer, CSV Parser
+- **Streaming**: Web Streams API for real-time progress
+
+## 🚀 Getting Started
+
+### 1. Prerequisites
+- Node.js 18.x or later.
 - A Gmail account with **2FA enabled**.
-- A Gmail **App Password** ([How to create one](https://support.google.com/accounts/answer/185833)).
+- An **App Password** ([Guide](https://support.google.com/accounts/answer/185833)).
 
-## Setup
-
-1. **Install Dependencies**:
-   ```bash
-   npm install
-   ```
-
-2. **Configure Environment Variables**:
-   Open `.env` and fill in your Gmail credentials:
-   ```env
-   GMAIL_USER=your-email@gmail.com
-   GMAIL_APP_PASSWORD=your-xxxx-xxxx-xxxx-xxxx
-   ```
-
-3. **Prepare Contacts**:
-   Edit `data/contacts.csv` with your recipient list.
-
-4. **Customize Template**:
-   Edit `templates/email.html` to change the email design. Use `{{field_name}}` to match CSV column headers.
-
-## Usage
-Run the application:
+### 2. Installation
 ```bash
-node index.js
+git clone https://github.com/sidhantpande/Sendr.git
+cd Sendr
+npm install
 ```
 
-## Folder Structure
-- `data/`: Contains CSV contact files.
-- `templates/`: HTML email templates.
-- `services/`: Core logic for CSV and Email handling.
-- `utils/`: Helper utilities for logging and timing.
-- `logs/`: Application execution logs.
+### 3. Configuration
+Rename `.env.example` (or edit existing `.env`) and fill in your credentials:
+```env
+GMAIL_USER=your-email@gmail.com
+GMAIL_APP_PASSWORD=xxxx-xxxx-xxxx-xxxx
+```
 
-## Security Note
-Never commit your `.env` file to version control. It contains sensitive credentials.
+### 4. Development
+Run the development server:
+```bash
+npm run dev
+```
+Open [http://localhost:3000](http://localhost:3000) to see the dashboard.
+
+## 📁 Project Structure
+- `app/`: Next.js frontend and API routes.
+- `lib/`: Core logic for emailing, parsing, and logging.
+- `public/`: Static assets.
+- `logs/`: Server-side execution logs.
+
+## 🛡️ Security
+Sendr handles all processing on your server. Your credentials and contact lists never leave your infrastructure.
+
+---
+Built with ❤️ by [Atfro](https://atfro.com)
