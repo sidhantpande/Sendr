@@ -11,9 +11,9 @@ export async function POST(request) {
         }
 
         const buffer = Buffer.from(await file.arrayBuffer());
-        const contacts = await parseCSVBuffer(buffer);
+        const { headers, rows } = await parseCSVBuffer(buffer);
 
-        return NextResponse.json({ success: true, contacts });
+        return NextResponse.json({ success: true, headers, rows });
     } catch (error) {
         return NextResponse.json({ success: false, error: error.message }, { status: 500 });
     }
