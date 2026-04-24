@@ -2,39 +2,68 @@
 
 import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
+import { PigeonLogo } from '@/components/Logo';
 
 // ─── Icons ────────────────────────────────────────────
-const IconGrid    = () => <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>;
-const IconSend    = () => <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>;
-const IconChart   = () => <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>;
-const IconMail    = () => <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>;
-const IconEye     = () => <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>;
-const IconClick   = () => <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>;
-const IconArrow   = () => <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>;
-const IconUpload  = () => <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="16 16 12 12 8 16"/><line x1="12" y1="12" x2="12" y2="21"/><path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"/></svg>;
-const IconSettings= () => <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>;
-const IconX       = () => <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>;
-const IconStop    = () => <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/></svg>;
-const IconCheck   = () => <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"/></svg>;
-const IconAlert   = () => <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>;
+const IconGrid = () => <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="3" width="7" height="7" /><rect x="14" y="3" width="7" height="7" /><rect x="3" y="14" width="7" height="7" /><rect x="14" y="14" width="7" height="7" /></svg>;
+const IconSend = () => <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="22" y1="2" x2="11" y2="13" /><polygon points="22 2 15 22 11 13 2 9 22 2" /></svg>;
+const IconChart = () => <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12" /></svg>;
+const IconMail = () => <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" /><polyline points="22,6 12,13 2,6" /></svg>;
+const IconEye = () => <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" /><circle cx="12" cy="12" r="3" /></svg>;
+const IconClick = () => <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" /></svg>;
+const IconArrow = () => <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="19" y1="12" x2="5" y2="12" /><polyline points="12 19 5 12 12 5" /></svg>;
+const IconUpload = () => <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="16 16 12 12 8 16" /><line x1="12" y1="12" x2="12" y2="21" /><path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3" /></svg>;
+const IconSettings = () => <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="3" /><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" /></svg>;
+const IconX = () => <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg>;
+const IconStop = () => <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2" /></svg>;
+const IconCheck = () => <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12" /></svg>;
+const IconAlert = () => <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10" /><line x1="12" y1="8" x2="12" y2="12" /><line x1="12" y1="16" x2="12.01" y2="16" /></svg>;
+
+import { useSearchParams } from 'next/navigation';
 
 // ─── Toasts Component ────────────────────────────────────────────
 let toastIdCounter = 0;
+import { Suspense } from 'react';
 
 export default function Dashboard() {
+  return (
+    <Suspense fallback={<div className="dashboard-layout"><main className="main-content">Loading...</main></div>}>
+      <DashboardContent />
+    </Suspense>
+  );
+}
+
+function DashboardContent() {
+  const searchParams = useSearchParams();
+  const initialTab = searchParams.get('tab') || 'overview';
+  
   const [contacts, setContacts] = useState([]);
+  const [rawCsvData, setRawCsvData] = useState([]);
+  const [csvHeaders, setCsvHeaders] = useState([]);
+  const [selectedEmailColumn, setSelectedEmailColumn] = useState('');
   const [campaignName, setCampaignName] = useState('');
   const [subject, setSubject] = useState('');
   const [template, setTemplate] = useState('<p>Hi {{name}},</p>\n\n<p>Check out our latest update at <a href="https://atfro.com">Atfro</a>.</p>\n\n<p>Best,<br/>The Team</p>');
+  const [attachments, setAttachments] = useState([]);
+  const [isUploadingImage, setIsUploadingImage] = useState(false);
+  const [isUploadingAttachment, setIsUploadingAttachment] = useState(false);
   const [status, setStatus] = useState('idle');
   const [logs, setLogs] = useState([]);
   const [progress, setProgress] = useState({ current: 0, total: 0 });
   const [stats, setStats] = useState([]);
-  const [activeTab, setActiveTab] = useState('overview');
-  const [lastUpdated, setLastUpdated] = useState(Date.now());
-  
+  const [liveStats, setLiveStats] = useState({ sent: 0, failed: 0, opened: 0 });
+  const [activeTab, setActiveTab] = useState(initialTab);
+  const [lastUpdated, setLastUpdated] = useState(null);
+
+  useEffect(() => {
+    if (searchParams.get('tab')) {
+      setActiveTab(searchParams.get('tab'));
+    }
+  }, [searchParams]);
+
   // Modals
   const [isTestModalOpen, setIsTestModalOpen] = useState(false);
+  const [isMappingModalOpen, setIsMappingModalOpen] = useState(false);
   const [testEmail, setTestEmail] = useState('');
   const [isTesting, setIsTesting] = useState(false);
 
@@ -121,10 +150,14 @@ export default function Dashboard() {
       if (contentType?.includes('application/json')) {
         const data = await res.json();
         if (data.success) {
-          setContacts(data.contacts);
+          setRawCsvData(data.rows);
+          setCsvHeaders(data.headers);
+
+          const defaultEmailCol = data.headers.find(h => h.toLowerCase().includes('email')) || data.headers[0];
+          setSelectedEmailColumn(defaultEmailCol);
+
+          setIsMappingModalOpen(true);
           setStatus('idle');
-          addLog(`Loaded ${data.contacts.length} unique recipients from ${file.name}`, 'success');
-          addToast(`Loaded ${data.contacts.length} recipients`, 'success');
         } else {
           addLog(`Parse error: ${data.error}`, 'error');
           addToast(`Parse error: ${data.error}`, 'error');
@@ -138,6 +171,84 @@ export default function Dashboard() {
     }
     // reset input
     e.target.value = '';
+  };
+
+  const confirmMapping = () => {
+    if (!selectedEmailColumn) {
+      addToast('Please select the email column', 'error');
+      return;
+    }
+
+    const seen = new Set();
+    const finalContacts = [];
+
+    for (const row of rawCsvData) {
+      const email = row[selectedEmailColumn]?.trim().toLowerCase();
+      if (email && email.includes('@') && !seen.has(email)) {
+        seen.add(email);
+        finalContacts.push({ ...row, email });
+      }
+    }
+
+    setContacts(finalContacts);
+    setIsMappingModalOpen(false);
+    addLog(`Mapped and loaded ${finalContacts.length} unique recipients`, 'success');
+    addToast(`Loaded ${finalContacts.length} recipients`, 'success');
+  };
+
+  const handleImageUpload = async (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    setIsUploadingImage(true);
+    const formData = new FormData();
+    formData.append('file', file);
+    formData.append('type', 'image');
+    try {
+      const res = await fetch('/api/upload', { method: 'POST', body: formData });
+      const data = await res.json();
+      if (data.success) {
+        const imgTag = `<img src="${data.url}" alt="${file.name}" style="max-width: 100%; height: auto;" />`;
+        setTemplate(prev => prev + '\n' + imgTag);
+        addToast('Image uploaded and inserted into template', 'success');
+      } else {
+        addToast(`Upload failed: ${data.error}`, 'error');
+      }
+    } catch (err) {
+      addToast(`Error uploading image: ${err.message}`, 'error');
+    } finally {
+      setIsUploadingImage(false);
+    }
+    e.target.value = '';
+  };
+
+  const handleAttachmentUpload = async (e) => {
+    const files = Array.from(e.target.files);
+    if (files.length === 0) return;
+
+    setIsUploadingAttachment(true);
+    for (const file of files) {
+      const formData = new FormData();
+      formData.append('file', file);
+      formData.append('type', 'attachment');
+      try {
+        const res = await fetch('/api/upload', { method: 'POST', body: formData });
+        const data = await res.json();
+        if (data.success) {
+          setAttachments(prev => [...prev, { filename: data.filename, path: data.path }]);
+          addToast(`Attached ${data.filename}`, 'success');
+        } else {
+          addToast(`Failed to attach ${file.name}: ${data.error}`, 'error');
+        }
+      } catch (err) {
+        addToast(`Error attaching ${file.name}: ${err.message}`, 'error');
+      }
+    }
+    setIsUploadingAttachment(false);
+    e.target.value = '';
+  };
+
+  const removeAttachment = (index) => {
+    setAttachments(prev => prev.filter((_, i) => i !== index));
   };
 
   const handleSendTest = async () => {
@@ -180,67 +291,29 @@ export default function Dashboard() {
       addToast('Subject line is required.', 'error');
       return;
     }
-    
-    abortControllerRef.current = new AbortController();
-    
+
     setStatus('sending');
-    setProgress({ current: 0, total: contacts.length });
-    setActiveTab('campaigns');
-    
+
     try {
-      const res = await fetch('/api/send-bulk', {
+      const res = await fetch('/api/campaigns/create', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ contacts, subject, template, campaignName }),
-        signal: abortControllerRef.current.signal
+        body: JSON.stringify({ contacts, subject, template, campaignName, attachments }),
       });
-      
-      if (!res.ok) { 
-        addLog(`Server error: ${res.status}`, 'error'); 
-        addToast(`Server error: ${res.status}`, 'error');
-        setStatus('idle'); 
-        return; 
-      }
-      
-      const reader = res.body.getReader();
-      const decoder = new TextDecoder();
-      
-      while (true) {
-        const { value, done } = await reader.read();
-        if (done) break;
-        const lines = decoder.decode(value).split('\n').filter(Boolean);
-        for (const line of lines) {
-          if (!line.trim().startsWith('{')) continue;
-          try {
-            const data = JSON.parse(line);
-            if (data.type === 'log') addLog(data.message, data.level?.toLowerCase() || 'info');
-            if (data.type === 'progress') setProgress({ current: data.current, total: data.total });
-            if (data.type === 'done') {
-                setStatus('completed');
-                addToast('Campaign completed successfully.', 'success');
-                fetchStats();
-            }
-          } catch {}
-        }
-      }
-    } catch (err) {
-      if (err.name === 'AbortError') {
-        addLog('Campaign aborted by user.', 'warning');
-        addToast('Campaign aborted.', 'info');
-      } else {
-        addLog(`Critical error: ${err.message}`, 'error');
-        addToast(`Critical error: ${err.message}`, 'error');
-      }
-      setStatus('idle');
-    } finally {
-        abortControllerRef.current = null;
-    }
-  };
 
-  const handleAbort = () => {
-      if (abortControllerRef.current) {
-          abortControllerRef.current.abort();
+      const data = await res.json();
+      if (!res.ok || !data.success) {
+        addToast(`Server error: ${data.error || res.status}`, 'error');
+        setStatus('idle');
+        return;
       }
+
+      addToast('Campaign initialized! Redirecting to Command Center...', 'success');
+      window.location.href = `/dashboard/campaign/${data.campaignId}?execute=true`;
+    } catch (err) {
+      addToast(`Critical error: ${err.message}`, 'error');
+      setStatus('idle');
+    }
   };
 
   const addLog = (message, level = 'info') => {
@@ -248,13 +321,14 @@ export default function Dashboard() {
   };
 
   // Aggregate metrics
-  const totalSent   = stats.reduce((a, c) => a + c.sent, 0);
-  const totalOpens  = stats.reduce((a, c) => a + c.opened, 0);
+  const totalSent = stats.reduce((a, c) => a + c.sent, 0);
+  const totalOpens = stats.reduce((a, c) => a + c.opened, 0);
   const totalClicks = stats.reduce((a, c) => a + c.clicked, 0);
-  const openRate    = totalSent > 0 ? (totalOpens / totalSent * 100).toFixed(1) : '—';
+  const openRate = totalSent > 0 ? (totalOpens / totalSent * 100).toFixed(1) : '—';
   const pct = progress.total > 0 ? Math.round((progress.current / progress.total) * 100) : 0;
 
   const getRelativeTime = (timestamp) => {
+    if (!timestamp) return '...';
     const seconds = Math.floor((Date.now() - timestamp) / 1000);
     if (seconds < 5) return 'just now';
     if (seconds < 60) return `${seconds}s ago`;
@@ -262,9 +336,9 @@ export default function Dashboard() {
   };
 
   const navItems = [
-    { id: 'overview',   label: 'Overview',   icon: <IconGrid /> },
-    { id: 'campaigns',  label: 'Campaigns',  icon: <IconSend /> },
-    { id: 'analytics',  label: 'Analytics',  icon: <IconChart /> },
+    { id: 'overview', label: 'Overview', icon: <IconGrid /> },
+    { id: 'campaigns', label: 'Campaigns', icon: <IconSend /> },
+    { id: 'analytics', label: 'Analytics', icon: <IconChart /> },
   ];
 
   return (
@@ -312,11 +386,70 @@ export default function Dashboard() {
         </div>
       )}
 
+      {isMappingModalOpen && (
+        <div className="modal-overlay">
+          <div className="modal-content" style={{ maxWidth: '650px' }}>
+            <div className="modal-header">
+              <h2 className="modal-title">Map Data Columns</h2>
+              <button className="modal-close" onClick={() => setIsMappingModalOpen(false)}>
+                <IconX />
+              </button>
+            </div>
+            <div style={{ marginBottom: '1.5rem', fontSize: '0.875rem', color: 'var(--text-muted)' }}>
+              Detected {rawCsvData.length} rows and {csvHeaders.length} columns.
+              Please select which column contains the recipient's email address. All other columns will be available for personalization (e.g., {'{{ColumnName}}'}).
+            </div>
+
+            <div className="form-group" style={{ marginBottom: '1.5rem' }}>
+              <label>Email Address Column</label>
+              <select
+                className="input-field"
+                value={selectedEmailColumn}
+                onChange={(e) => setSelectedEmailColumn(e.target.value)}
+                style={{ padding: '0.75rem', backgroundColor: 'rgba(255,255,255,0.05)' }}
+              >
+                {csvHeaders.map((header, idx) => (
+                  <option key={idx} value={header} style={{ backgroundColor: 'var(--background)' }}>{header}</option>
+                ))}
+              </select>
+            </div>
+
+            <div style={{ marginBottom: '1.5rem' }}>
+              <label style={{ marginBottom: '0.5rem', display: 'block' }}>Data Preview</label>
+              <div style={{ overflowX: 'auto', background: 'rgba(255,255,255,0.02)', border: '1px solid var(--card-border)', borderRadius: '8px' }}>
+                <table className="data-table" style={{ fontSize: '0.75rem', margin: 0, width: '100%' }}>
+                  <thead>
+                    <tr>
+                      {csvHeaders.map((h, i) => <th key={i}>{h}</th>)}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {rawCsvData.slice(0, 3).map((row, i) => (
+                      <tr key={i}>
+                        {csvHeaders.map((h, j) => <td key={j} style={{ padding: '0.5rem 1rem' }}>{row[h]}</td>)}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div style={{ display: 'flex', gap: '1rem', justifyContent: 'flex-end' }}>
+              <button className="btn btn-ghost" onClick={() => setIsMappingModalOpen(false)}>Cancel</button>
+              <button className="btn btn-primary" onClick={confirmMapping}>Confirm & Load</button>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* ── Sidebar ── */}
       <aside className="sidebar">
         <div className="sidebar-logo">
-          <span>Sendr</span>
-          <sub>Communications Platform</sub>
+          <div className="logo-top" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '1.25rem', fontWeight: '800' }}>
+            <PigeonLogo size={24} />
+            AtfroPigeon
+          </div>
+          <sub style={{ fontSize: '0.65rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-muted)', marginLeft: '2rem', display: 'block', marginTop: '0.2rem' }}>by Atfro</sub>
         </div>
 
         <div>
@@ -363,7 +496,7 @@ export default function Dashboard() {
               <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
                 <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>Updated {getRelativeTime(lastUpdated)}</span>
                 <button className="btn btn-primary" onClick={() => setActiveTab('campaigns')}>
-                    <IconSend /> New Campaign
+                  <IconSend /> New Campaign
                 </button>
               </div>
             </div>
@@ -445,55 +578,6 @@ export default function Dashboard() {
                 )}
               </div>
 
-              {/* Status Panel */}
-              <div className="glass-card" style={{ display: 'flex', flexDirection: 'column' }}>
-                <div className="card-header">
-                  <span className="card-title">Queue Status</span>
-                  {status === 'sending' && <span className="badge badge-accent">Live</span>}
-                  {status === 'completed' && <span className="badge badge-success">Done</span>}
-                  {status === 'idle' && <span className="badge badge-muted">Idle</span>}
-                </div>
-                <div style={{ flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: '1.25rem' }}>
-                  {status === 'sending' ? (
-                    <>
-                      <div>
-                        <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.8125rem', marginBottom: '0.5rem', color: 'var(--text-secondary)' }}>
-                          <span>Processing...</span>
-                          <span style={{ fontVariantNumeric: 'tabular-nums' }}>{pct}%</span>
-                        </div>
-                        <div className="progress-bar-track">
-                          <div className="progress-bar-fill" style={{ width: `${pct}%` }} />
-                        </div>
-                      </div>
-                      <div style={{ fontSize: '0.8125rem', color: 'var(--text-muted)', textAlign: 'center' }}>
-                        {progress.current} of {progress.total} emails dispatched
-                      </div>
-                      <button className="btn btn-danger" style={{ alignSelf: 'center', marginTop: '1rem' }} onClick={handleAbort}>
-                         <IconStop /> Abort Campaign
-                      </button>
-                    </>
-                  ) : status === 'completed' ? (
-                    <div style={{ textAlign: 'center' }}>
-                      <div style={{ fontSize: '2rem', marginBottom: '0.5rem' }}>✓</div>
-                      <p style={{ color: 'var(--success)', fontWeight: 600 }}>Campaign Complete</p>
-                      <p style={{ fontSize: '0.8125rem', color: 'var(--text-muted)', marginTop: '0.25rem' }}>
-                        {progress.total} emails sent successfully
-                      </p>
-                      <button className="btn btn-primary" style={{ marginTop: '1.25rem', width: '100%' }} onClick={() => { setStatus('idle'); setContacts([]); setLogs([]); setCampaignName(''); setSubject(''); setActiveTab('campaigns'); }}>
-                        Start New Campaign
-                      </button>
-                    </div>
-                  ) : (
-                    <div className="empty-state" style={{ padding: '1rem' }}>
-                      <div className="empty-icon"><IconMail /></div>
-                      <p>No active dispatch in progress.</p>
-                      <button className="btn btn-primary" style={{ marginTop: '0.5rem' }} onClick={() => setActiveTab('campaigns')}>
-                        Initialize Campaign
-                      </button>
-                    </div>
-                  )}
-                </div>
-              </div>
             </div>
           </div>
         )}
@@ -508,12 +592,12 @@ export default function Dashboard() {
               </div>
               <div style={{ display: 'flex', gap: '1rem' }}>
                 <button className="btn btn-secondary" onClick={() => setIsTestModalOpen(true)} disabled={status === 'sending'}>
-                   <IconMail /> Test Email
+                  <IconMail /> Test Email
                 </button>
                 {contacts.length > 0 && (
-                    <span className="badge badge-success" style={{ padding: '0.5rem 1rem', fontSize: '0.8125rem' }}>
+                  <span className="badge badge-success" style={{ padding: '0.5rem 1rem', fontSize: '0.8125rem' }}>
                     {contacts.length} recipients loaded
-                    </span>
+                  </span>
                 )}
               </div>
             </div>
@@ -522,126 +606,155 @@ export default function Dashboard() {
               {/* Config Panel */}
               <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
                 <div className="glass-card">
-                    <div className="card-header" style={{ marginBottom: '1rem' }}>
-                        <span className="card-title">Campaign Details</span>
+                  <div className="card-header" style={{ marginBottom: '1rem' }}>
+                    <span className="card-title">Campaign Details</span>
+                  </div>
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
+                    <div className="form-group">
+                      <label>Campaign Name (Internal)</label>
+                      <input
+                        type="text"
+                        value={campaignName}
+                        onChange={e => setCampaignName(e.target.value)}
+                        className="input-field"
+                        placeholder="e.g. Q4 Newsletter"
+                        disabled={status === 'sending'}
+                      />
                     </div>
-                    <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
-                        <div className="form-group">
-                            <label>Campaign Name (Internal)</label>
-                            <input
-                                type="text"
-                                value={campaignName}
-                                onChange={e => setCampaignName(e.target.value)}
-                                className="input-field"
-                                placeholder="e.g. Q4 Newsletter"
-                                disabled={status === 'sending'}
-                            />
+                    <div style={{ display: 'grid', gridTemplateColumns: '1.5fr 1fr', gap: '1rem' }}>
+                      <div className="form-group">
+                        <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+                          <label>Subject Line</label>
+                          <span style={{ fontSize: '0.7rem', color: subject.length > 50 ? 'var(--warning)' : 'var(--text-muted)' }}>{subject.length}/50</span>
                         </div>
-                        <div style={{ display: 'grid', gridTemplateColumns: '1.5fr 1fr', gap: '1rem' }}>
-                            <div className="form-group">
-                                <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                                    <label>Subject Line</label>
-                                    <span style={{ fontSize: '0.7rem', color: subject.length > 50 ? 'var(--warning)' : 'var(--text-muted)' }}>{subject.length}/50</span>
-                                </div>
-                                <input
-                                    type="text"
-                                    value={subject}
-                                    onChange={e => setSubject(e.target.value)}
-                                    className="input-field"
-                                    placeholder="Your compelling subject..."
-                                    disabled={status === 'sending'}
-                                />
-                            </div>
-                            <div className="form-group">
-                                <label>Recipient List (CSV)</label>
-                                <input
-                                    type="file"
-                                    accept=".csv"
-                                    onChange={handleFileUpload}
-                                    className="input-field"
-                                    disabled={status === 'sending'}
-                                    style={{ paddingTop: '0.5rem' }}
-                                />
-                            </div>
-                        </div>
+                        <input
+                          type="text"
+                          value={subject}
+                          onChange={e => setSubject(e.target.value)}
+                          className="input-field"
+                          placeholder="Your compelling subject..."
+                          disabled={status === 'sending'}
+                        />
+                      </div>
+                      <div className="form-group">
+                        <label>Recipient List (CSV)</label>
+                        <input
+                          type="file"
+                          accept=".csv"
+                          onChange={handleFileUpload}
+                          className="input-field"
+                          disabled={status === 'sending'}
+                          style={{ paddingTop: '0.5rem' }}
+                        />
+                      </div>
                     </div>
+                    <div className="form-group">
+                      <label>Attachments</label>
+                      <input
+                        type="file"
+                        multiple
+                        onChange={handleAttachmentUpload}
+                        className="input-field"
+                        disabled={status === 'sending' || isUploadingAttachment}
+                        style={{ paddingTop: '0.5rem' }}
+                      />
+                      {attachments.length > 0 && (
+                        <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', marginTop: '0.5rem' }}>
+                          {attachments.map((att, i) => (
+                            <div key={i} className="badge badge-muted" style={{ display: 'flex', gap: '0.25rem', alignItems: 'center' }}>
+                              {att.filename}
+                              <div onClick={() => removeAttachment(i)} style={{ cursor: 'pointer', display: 'flex' }}><IconX /></div>
+                            </div>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  </div>
                 </div>
 
                 <div className="glass-card">
-                    <div className="card-header" style={{ marginBottom: '1rem' }}>
-                        <span className="card-title">Email Template</span>
+                  <div className="card-header" style={{ marginBottom: '1rem' }}>
+                    <span className="card-title">Email Template</span>
+                  </div>
+                  <div className="form-group">
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.5rem' }}>
+                      <label style={{ margin: 0 }}>HTML Content · Use {'{{name}}'} for personalization</label>
+                      <div style={{ position: 'relative' }}>
+                        <input type="file" accept="image/*" onChange={handleImageUpload} style={{ position: 'absolute', opacity: 0, width: '100%', height: '100%', cursor: 'pointer', zIndex: 10 }} disabled={isUploadingImage || status === 'sending'} title="Upload and Insert Image" />
+                        <button type="button" className="btn btn-secondary" style={{ padding: '0.25rem 0.5rem', fontSize: '0.75rem' }} disabled={isUploadingImage || status === 'sending'}>
+                          {isUploadingImage ? 'Uploading...' : 'Insert Image'}
+                        </button>
+                      </div>
                     </div>
-                    <div className="form-group">
-                        <label>HTML Content · Use {'{{name}}'} for personalization</label>
-                        <textarea
-                            value={template}
-                            onChange={e => setTemplate(e.target.value)}
-                            className="input-field"
-                            style={{ minHeight: '280px', fontFamily: "'SF Mono', 'Fira Code', monospace", fontSize: '0.8125rem', lineHeight: '1.6' }}
-                            placeholder="<p>Hi {{name}},</p>"
-                            disabled={status === 'sending'}
-                        />
-                    </div>
+                    <textarea
+                      value={template}
+                      onChange={e => setTemplate(e.target.value)}
+                      className="input-field"
+                      style={{ minHeight: '280px', fontFamily: "'SF Mono', 'Fira Code', monospace", fontSize: '0.8125rem', lineHeight: '1.6' }}
+                      placeholder="<p>Hi {{name}},</p>"
+                      disabled={status === 'sending'}
+                    />
+                  </div>
                 </div>
-                
+
                 <button
-                    onClick={handleSend}
-                    className="btn btn-primary"
-                    style={{ width: '100%', padding: '1rem', fontSize: '1rem' }}
-                    disabled={status === 'sending' || contacts.length === 0}
+                  onClick={handleSend}
+                  className="btn btn-primary"
+                  style={{ width: '100%', padding: '1rem', fontSize: '1rem' }}
+                  disabled={status === 'sending' || contacts.length === 0}
                 >
-                    <IconSend />
-                    {status === 'sending' ? `Sending ${progress.current} / ${progress.total}...` : 'Execute Campaign'}
+                  <IconSend />
+                  {status === 'sending' ? `Initializing...` : 'Execute Campaign'}
                 </button>
               </div>
 
               {/* Live Preview and Log Panel */}
               <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
-                 <div className="glass-card" style={{ display: 'flex', flexDirection: 'column', flex: 1, minHeight: '350px' }}>
-                    <div className="card-header" style={{ marginBottom: '1rem' }}>
-                        <span className="card-title">Live Preview</span>
-                    </div>
-                    <div className="preview-pane">
-                        <iframe ref={iframeRef} className="preview-iframe" title="Email Preview" />
-                    </div>
-                 </div>
+                <div className="glass-card" style={{ display: 'flex', flexDirection: 'column', flex: 1, minHeight: '350px' }}>
+                  <div className="card-header" style={{ marginBottom: '1rem' }}>
+                    <span className="card-title">Live Preview</span>
+                  </div>
+                  <div className="preview-pane">
+                    <iframe ref={iframeRef} className="preview-iframe" title="Email Preview" />
+                  </div>
+                </div>
 
-                 <div className="glass-card" style={{ display: 'flex', flexDirection: 'column', height: '300px' }}>
-                    <div className="card-header">
-                        <span className="card-title">Execution Log</span>
-                        {logs.length > 0 && (
-                            <span className="card-action" onClick={() => setLogs([])}>Clear</span>
-                        )}
-                    </div>
+                <div className="glass-card" style={{ display: 'flex', flexDirection: 'column', height: '300px' }}>
+                  <div className="card-header">
+                    <span className="card-title">Execution Log</span>
+                    {logs.length > 0 && (
+                      <span className="card-action" onClick={() => setLogs([])}>Clear</span>
+                    )}
+                  </div>
 
-                    {status === 'sending' && (
+                  {status === 'sending' && (
                     <div style={{ marginBottom: '1rem' }}>
-                        <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.75rem', marginBottom: '0.4rem', color: 'var(--text-muted)' }}>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.75rem', marginBottom: '0.4rem', color: 'var(--text-muted)' }}>
                         <span>Dispatch Progress</span>
                         <span style={{ fontVariantNumeric: 'tabular-nums' }}>{pct}%</span>
-                        </div>
-                        <div className="progress-bar-track">
+                      </div>
+                      <div className="progress-bar-track">
                         <div className="progress-bar-fill" style={{ width: `${pct}%` }} />
-                        </div>
+                      </div>
                     </div>
-                    )}
+                  )}
 
-                    <div style={{ flex: 1, overflowY: 'auto' }}>
+                  <div style={{ flex: 1, overflowY: 'auto' }}>
                     {logs.length === 0 ? (
-                        <div className="empty-state" style={{ padding: '2rem' }}>
+                      <div className="empty-state" style={{ padding: '2rem' }}>
                         <p>System idle. Awaiting command.</p>
-                        </div>
+                      </div>
                     ) : (
-                        logs.map((log, i) => (
+                      logs.map((log, i) => (
                         <div key={i} className={`log-entry log-${log.level}`}>
-                            <span className="log-time">{log.time}</span>
-                            <span>{log.message}</span>
+                          <span className="log-time">{log.time}</span>
+                          <span>{log.message}</span>
                         </div>
-                        ))
+                      ))
                     )}
                     <div ref={logEndRef} />
-                    </div>
-                 </div>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -656,10 +769,10 @@ export default function Dashboard() {
                 <p className="page-subtitle">Detailed breakdown of all past campaigns.</p>
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-                 <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>Updated {getRelativeTime(lastUpdated)}</span>
-                 <button className="btn btn-ghost" onClick={fetchStats}>
-                   Refresh
-                 </button>
+                <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>Updated {getRelativeTime(lastUpdated)}</span>
+                <button className="btn btn-ghost" onClick={fetchStats}>
+                  Refresh
+                </button>
               </div>
             </div>
 
