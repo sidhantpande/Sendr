@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { createTransporter, sendEmail } from '@/lib/email';
+import { getTransporters, sendEmail } from '@/lib/email';
 
 export async function POST(request) {
     try {
@@ -12,7 +12,12 @@ export async function POST(request) {
             return NextResponse.json({ success: false, error: 'Subject line is required.' }, { status: 400 });
         }
 
-        const transporter = createTransporter();
+        const transporters = getTransporters();
+        if (transporters.length === 0) {
+            return NextResponse.json({ success: false, error: 'No SMTP credentials configured.' }, { status: 500 });
+        }
+        
+        const currentSender = transporters[0];
 
         // Use the sender's own name for the test contact
         const testContact = {
@@ -20,7 +25,7 @@ export async function POST(request) {
             name: 'Test Recipient',
         };
 
-        const result = await sendEmail(transporter, testContact, `[TEST] ${subject}`, template, null);
+        const result = await sendEmail(currentSender.transporter, testContact, `[TEST] ${subject}`, template, null, [], currentSender.email);
 
         if (result.success) {
             return NextResponse.json({ success: true, messageId: result.messageId });
