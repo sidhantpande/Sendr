@@ -12,7 +12,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata = {
-  title: "Sendr | Premium Bulk Emailing",
+  title: "AtfroPigeon | Premium Bulk Emailing by Atfro",
   description: "Personalized bulk emails made simple and beautiful.",
 };
 
