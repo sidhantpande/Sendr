@@ -1,20 +1,21 @@
 :root {
-  --background: #080810;
-  --foreground: #f0f0f5;
-  --accent: #6366f1;
-  --accent-hover: #4f46e5;
-  --accent-glow: rgba(99, 102, 241, 0.15);
-  --accent-border: rgba(99, 102, 241, 0.3);
-  --card-bg: rgba(255, 255, 255, 0.02);
-  --card-border: rgba(255, 255, 255, 0.07);
-  --glass-bg: rgba(12, 12, 18, 0.8);
-  --glass-border: rgba(255, 255, 255, 0.07);
+  --background: #05050a;
+  --foreground: #ffffff;
+  --accent: #8b5cf6;
+  --accent-hover: #a855f7;
+  --accent-secondary: #0ea5e9;
+  --accent-glow: rgba(139, 92, 246, 0.2);
+  --accent-border: rgba(139, 92, 246, 0.4);
+  --card-bg: rgba(255, 255, 255, 0.03);
+  --card-border: rgba(255, 255, 255, 0.06);
+  --glass-bg: rgba(5, 5, 10, 0.7);
+  --glass-border: rgba(255, 255, 255, 0.1);
   --success: #10b981;
-  --success-glow: rgba(16, 185, 129, 0.15);
+  --success-glow: rgba(16, 185, 129, 0.2);
   --error: #ef4444;
   --warning: #f59e0b;
-  --text-muted: #64748b;
-  --text-secondary: #94a3b8;
+  --text-muted: #9ca3af;
+  --text-secondary: #d1d5db;
   --sidebar-width: 260px;
 }
 
@@ -33,9 +34,8 @@ body {
   color: var(--foreground);
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   min-height: 100vh;
-  background-image:
-    radial-gradient(ellipse at 10% 0%, rgba(99, 102, 241, 0.08) 0%, transparent 50%),
-    radial-gradient(ellipse at 90% 100%, rgba(79, 70, 229, 0.06) 0%, transparent 50%);
+  background-image: radial-gradient(ellipse at 50% 0%, rgba(139, 92, 246, 0.1) 0%, transparent 60%);
+  background-attachment: fixed;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
 }
@@ -75,7 +75,7 @@ h1, h2, h3, h4 {
 .sidebar-logo span {
   font-size: 1.375rem;
   font-weight: 800;
-  background: linear-gradient(135deg, #fff 0%, #6366f1 100%);
+  background: linear-gradient(135deg, #fff 0%, #8b5cf6 50%, #0ea5e9 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -186,7 +186,7 @@ h1, h2, h3, h4 {
   padding: 2.5rem 3rem;
   max-height: 100vh;
   overflow-y: auto;
-  background: linear-gradient(to bottom right, transparent, rgba(99, 102, 241, 0.02));
+  background: linear-gradient(to bottom right, transparent, rgba(139, 92, 246, 0.03));
 }
 
 .page-header {
@@ -369,7 +369,7 @@ h1, h2, h3, h4 {
 
 .progress-bar-fill {
   height: 100%;
-  background: linear-gradient(90deg, var(--accent), #818cf8);
+  background: linear-gradient(90deg, var(--accent-secondary), var(--accent));
   border-radius: 99px;
   transition: width 0.4s ease;
 }
@@ -404,7 +404,7 @@ label {
 .input-field:focus {
   outline: none;
   border-color: var(--accent);
-  background: rgba(99, 102, 241, 0.05);
+  background: rgba(139, 92, 246, 0.05);
 }
 
 .input-field:disabled {
@@ -435,7 +435,7 @@ label {
 
 .btn-primary:hover:not(:disabled) {
   background: var(--accent-hover);
-  box-shadow: 0 0 20px rgba(99, 102, 241, 0.35);
+  box-shadow: 0 0 20px rgba(139, 92, 246, 0.4);
   transform: translateY(-1px);
 }
 
